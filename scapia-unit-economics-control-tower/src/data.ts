@@ -462,7 +462,7 @@ export const AIRPORT_CODES: Record<string, string> = {
 };
 
 export async function loadScapiaData(): Promise<ScapiaDataset> {
- const res = await fetch(`${import.meta.env.BASE_URL}assets/aistudio/scapia_dashboard_data_030c8954.json`);
+  const res = await fetch(`${import.meta.env.BASE_URL}assets/aistudio/scapia_dashboard_data_030c8954.json`);
   if (!res.ok) {
     throw new Error(`Failed to load dataset (${res.status})`);
   }
