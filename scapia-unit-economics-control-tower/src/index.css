@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #F8FAFC;
+  --surface: #F1F5F9;
+  --surface-2: #E2E8F0;
+  --line: #E2E8F0;
+  --ink: #0F172A;
+  --ink-2: #475569;
+  --ink-3: #64748B;
+  --brand-600: #4F46E5;
+  --brand-500: #6366F1;
+  --brand-300: #A5B4FC;
+  --brand-50: #EEF2FF;
+  --good: #0D9488;
+  --good-ink: #0F766E;
+  --warn: #D97706;
+  --warn-ink: #B45309;
+  --bad: #DC2626;
+  --bad-ink: #B91C1C;
+  --travel: #0284C7;
+  --travel-ink: #0369A1;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #0C1829;
+  color: var(--ink);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom editorial range slider */
+input[type='range'].editorial-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid #CBD5E1;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].editorial-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2.5px solid var(--brand-600);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+input[type='range'].editorial-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type='range'].editorial-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2.5px solid var(--brand-600);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+  cursor: pointer;
+}
+
+/* Editorial 3D Aviation Callout Tags */
+.map-callout-tag {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.map-callout-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.36);
+  white-space: nowrap;
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.2;
+}
+
+.map-callout-code {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #F8FAFC;
+}
+
+.map-callout-city {
+  font-size: 11px;
+  font-weight: 500;
+  color: #CBD5E1;
+}
+
+.map-callout-metric {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #93C5FD;
+  padding-left: 5px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.map-callout-stem {
+  width: 1px;
+  height: 14px;
+  background: linear-gradient(to bottom, rgba(226, 232, 240, 0.72), rgba(226, 232, 240, 0.2));
+}
+
+.map-callout-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #F8FAFC;
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.65);
+}
+
+.map-callout-tag.is-selected .map-callout-box {
+  background: rgba(30, 41, 59, 0.96);
+  border-color: rgba(129, 140, 248, 0.85);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+}
+
+.map-callout-tag.is-selected .map-callout-code {
+  color: #FFFFFF;
+}
+
+.map-callout-tag.is-selected .map-callout-metric {
+  color: #A5F3FC;
+}
+
+.map-callout-tag.is-selected .map-callout-dot {
+  background: #818CF8;
+}
+
+/* Gateway Waypoint Markers */
+.map-portal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.35);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #E2E8F0;
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.2s ease, transform 0.2s ease, opacity 0.25s ease, background-color 0.2s ease;
+}
+
+.map-portal-badge:hover {
+  border-color: rgba(56, 189, 248, 0.75);
+  background: rgba(15, 23, 42, 0.94);
+  transform: translateY(-1px);
+}
+
+.map-portal-badge.is-active {
+  border-color: #38BDF8;
+  background: rgba(12, 74, 110, 0.9);
+  color: #F0F9FF;
+}
+
+/* Scrollbar utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.panel-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.panel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+.panel-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
